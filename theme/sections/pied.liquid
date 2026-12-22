@@ -1,0 +1,21 @@
+<footer>
+  <div class="pied-cols">
+    <div><h2>Aide</h2><ul>{% for l in linklists[section.settings.menu].links %}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{% endfor %}</ul></div>
+    <div><h2>Informations légales</h2><ul>{% for p in shop.policies %}{% if p.body != blank %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}</ul></div>
+  </div>
+  <p>{% for t in shop.enabled_payment_types %}{{ t | payment_type_svg_tag: class: 'paiement', width: 38 }} {% endfor %}</p>
+  <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+</footer>
+{% schema %}
+{
+ "name": "Pied de page",
+ "settings": [
+  {
+   "type": "link_list",
+   "id": "menu",
+   "label": "Menu d'aide",
+   "default": "footer"
+  }
+ ]
+}
+{% endschema %}

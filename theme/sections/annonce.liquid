@@ -1,0 +1,15 @@
+{% assign mots = section.settings.mots | newline_to_br | split: '<br />' %}
+<div class="bandeau annonce"><div>{% for i in (1..8) %}{% for m in mots %}<span{% if i > 1 %} aria-hidden="true"{% endif %}>{{ m | strip }}</span>{% endfor %}{% endfor %}</div></div>
+{% schema %}
+{
+ "name": "Bandeau défilant",
+ "settings": [
+  {
+   "type": "textarea",
+   "id": "mots",
+   "label": "Une annonce par ligne",
+   "default": "LIVRAISON OFFERTE\nJUSQU'À -60 % PAR LOT\nGARANTIE 45 JOURS"
+  }
+ ]
+}
+{% endschema %}

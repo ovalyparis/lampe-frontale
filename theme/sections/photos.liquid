@@ -1,0 +1,37 @@
+{% assign n = 0 %}{% for b in section.blocks %}{% if b.settings.image %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+{% if n > 0 %}
+<section class="vos-photos"><h2>{{ section.settings.titre }}</h2><div class="bande-photos"><div>
+  {% for i in (1..2) %}{% for b in section.blocks %}{% if b.settings.image %}{{ b.settings.image | image_url: height: 440 | image_tag }}{% endif %}{% endfor %}{% endfor %}
+</div></div></section>
+{% elsif request.design_mode %}<section><p class="centre">« Vos photos » : ajoutez les photos de vos clients. La section reste cachée tant qu'elle est vide.</p></section>{% endif %}
+{% schema %}
+{
+ "name": "Vos photos",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Vos photos"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "photo",
+   "name": "Photo",
+   "settings": [
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Photo d'un client (avec son accord)"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Vos photos"
+  }
+ ]
+}
+{% endschema %}

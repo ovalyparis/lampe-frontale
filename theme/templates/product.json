@@ -1,0 +1,265 @@
+{
+ "sections": {
+  "produit": {
+   "type": "produit",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "offre",
+     "settings": {
+      "rang": 1,
+      "detail": "La lampe seule",
+      "badge": ""
+     }
+    },
+    "b1": {
+     "type": "offre",
+     "settings": {
+      "rang": 2,
+      "detail": "Une pour vous, une pour le coffre",
+      "badge": ""
+     }
+    },
+    "b2": {
+     "type": "offre",
+     "settings": {
+      "rang": 3,
+      "detail": "2 achetées + 2 offertes",
+      "badge": "LE PLUS POPULAIRE"
+     }
+    },
+    "b3": {
+     "type": "offre",
+     "settings": {
+      "rang": 4,
+      "detail": "3 achetées + 3 offertes",
+      "badge": ""
+     }
+    },
+    "b4": {
+     "type": "offre",
+     "settings": {
+      "rang": 5,
+      "detail": "5 achetées + 5 offertes",
+      "badge": "MEILLEURE OFFRE, -60 %"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ]
+  },
+  "comparatif": {
+   "type": "comparatif",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "ligne",
+     "settings": {
+      "critere": "Allumage d'un geste",
+      "nous": true,
+      "eux": false
+     }
+    },
+    "b1": {
+     "type": "ligne",
+     "settings": {
+      "critere": "Faisceau 230°",
+      "nous": true,
+      "eux": false
+     }
+    },
+    "b2": {
+     "type": "ligne",
+     "settings": {
+      "critere": "Recharge USB-C",
+      "nous": true,
+      "eux": false
+     }
+    },
+    "b3": {
+     "type": "ligne",
+     "settings": {
+      "critere": "Marche avec des piles du commerce",
+      "nous": false,
+      "eux": true
+     }
+    },
+    "b4": {
+     "type": "chiffre",
+     "settings": {
+      "nombre": "350",
+      "unite": "",
+      "texte": "lumens au maximum"
+     }
+    },
+    "b5": {
+     "type": "chiffre",
+     "settings": {
+      "nombre": "230",
+      "unite": "°",
+      "texte": "de faisceau"
+     }
+    },
+    "b6": {
+     "type": "chiffre",
+     "settings": {
+      "nombre": "8",
+      "unite": " h",
+      "texte": "d'autonomie au maximum"
+     }
+    },
+    "b7": {
+     "type": "chiffre",
+     "settings": {
+      "nombre": "4",
+      "unite": " h",
+      "texte": "pour la recharger"
+     }
+    },
+    "b8": {
+     "type": "chiffre",
+     "settings": {
+      "nombre": "4",
+      "unite": "",
+      "texte": "éclairages"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  "arg1": {
+   "type": "argument",
+   "settings": {
+    "titre": "Assez de votre vieille frontale ?",
+    "texte": "<p>Elle pèse, elle ballotte, et elle n'éclaire qu'un rond devant vous.</p><p><strong>Fini la vision tunnel :</strong> la bande éclaire à 230°.</p><p><strong>Plus de piles :</strong> elle se recharge en USB-C.</p>"
+   }
+  },
+  "arg2": {
+   "type": "argument",
+   "settings": {
+    "titre": "Un geste, c'est allumé",
+    "texte": "<ol><li>Allumez avec le premier bouton.</li><li>Activez le capteur avec le second.</li><li>Passez la main devant : elle s'éteint, repassez, elle se rallume.</li></ol>"
+   }
+  },
+  "arg3": {
+   "type": "argument",
+   "settings": {
+    "titre": "La balade du soir avec votre animal de compagnie",
+    "texte": "<p><strong>Les deux mains libres</strong> pour la laisse.</p><p><strong>Vous voyez large :</strong> la bande éclaire à 230°.</p>"
+   }
+  },
+  "photos": {
+   "type": "photos",
+   "settings": {}
+  },
+  "avis": {
+   "type": "avis",
+   "settings": {}
+  },
+  "faq": {
+   "type": "faq",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "q",
+     "settings": {
+      "question": "Comment l'allumer sans la toucher ?",
+      "reponse": "<p>Allumez-la avec le premier bouton, activez le capteur avec le second, puis passez la main devant.</p>"
+     }
+    },
+    "b1": {
+     "type": "q",
+     "settings": {
+      "question": "Bande ou spot, lequel choisir ?",
+      "reponse": "<p>La bande éclaire large, pour travailler de près. Le spot porte plus loin, pour marcher ou chercher.</p>"
+     }
+    },
+    "b2": {
+     "type": "q",
+     "settings": {
+      "question": "Tient-elle sur un casque de chantier ?",
+      "reponse": "<p>La sangle élastique se règle : elle se porte sur la tête, un bonnet ou un casque.</p>"
+     }
+    },
+    "b3": {
+     "type": "q",
+     "settings": {
+      "question": "Combien de temps tient la batterie ?",
+      "reponse": "<p>De 2,5 à 8 heures selon le mode. Comptez environ 4 heures de recharge en USB-C.</p>"
+     }
+    },
+    "b4": {
+     "type": "q",
+     "settings": {
+      "question": "Résiste-t-elle à la pluie ?",
+      "reponse": "<p>Indice IPX4 : pluie et éclaboussures. Ne la plongez pas dans l'eau.</p>"
+     }
+    },
+    "b5": {
+     "type": "q",
+     "settings": {
+      "question": "Qu'y a-t-il dans la boîte ?",
+      "reponse": "<p>La lampe et son câble de recharge USB-C.</p>"
+     }
+    },
+    "b6": {
+     "type": "q",
+     "settings": {
+      "question": "Quand vais-je la recevoir ?",
+      "reponse": "<p>La livraison est offerte. Comptez 5 à 7 jours, avec un numéro de suivi.</p>"
+     }
+    },
+    "b7": {
+     "type": "q",
+     "settings": {
+      "question": "Que se passe-t-il si elle arrive cassée ?",
+      "reponse": "<p>Sous 45 jours, nous en renvoyons une. Vos droits légaux restent entiers.</p>"
+     }
+    },
+    "b8": {
+     "type": "q",
+     "settings": {
+      "question": "Puis-je la renvoyer ?",
+      "reponse": "<p>Oui, vous avez 14 jours après réception pour vous rétracter.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ]
+  }
+ },
+ "order": [
+  "produit",
+  "comparatif",
+  "arg1",
+  "arg2",
+  "arg3",
+  "photos",
+  "avis",
+  "faq"
+ ]
+}

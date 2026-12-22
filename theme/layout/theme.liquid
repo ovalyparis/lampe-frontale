@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+{% section 'annonce' %}
+{% section 'entete' %}
+<main id="contenu">{{ content_for_layout }}</main>
+{% section 'pied' %}
+<div class="voile" data-fermer hidden></div>
+<aside class="tiroir" role="dialog" aria-modal="true" aria-label="Panier" inert>
+  <div class="tiroir-tete"><h2>Votre panier</h2><button type="button" data-fermer aria-label="Fermer le panier">✕</button></div>
+  <div data-lignes></div>
+  <form class="tiroir-pied" data-pied hidden action="{{ routes.cart_url }}" method="post">
+    <p class="total"><span>Sous-total TTC</span><b data-total></b></p>
+    <p class="petit">Livraison offerte. Les codes de remise s'appliquent au paiement.</p>
+    <button class="btn large" type="submit" name="checkout">Passer au paiement</button>
+  </form>
+</aside>
+{% if settings.jeu_actif and settings.jeu_code != blank %}
+<dialog class="jeu" data-code="{{ settings.jeu_code | escape }}" data-delai="{{ settings.jeu_delai }}" aria-labelledby="jeu-titre">
+  <button class="jeu-x" type="button" aria-label="Fermer">✕</button>
+  <div class="jeu-corps">
+    <p class="sur">Tentez votre chance</p>
+    <h2 id="jeu-titre">Retournez 2 cartes</h2>
+    <p>Deux lampes = <b>{{ settings.jeu_gain | escape }}</b></p>
+    <div class="cartes">
+      {% for i in (1..6) %}<button type="button" class="carte" aria-label="Carte {{ i }}"><span class="dos">?</span><span class="face">{% if settings.jeu_image %}{{ settings.jeu_image | image_url: width: 300 | image_tag: alt: 'Lampe' }}{% else %}<svg viewBox="0 0 120 70"><path d="M8 40Q60 4 112 40" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M24 30Q60 9 96 30" fill="none" stroke="#c3dc3a" stroke-width="4" stroke-linecap="round"/></svg>{% endif %}</span></button>{% endfor %}
+    </div>
+    <p class="resultat" aria-live="polite"></p>
+    <button type="button" class="btn large" data-profiter hidden>Profiter de ma remise</button>
+    <p class="petit">Jeu gagnant à tous les coups. Sans e-mail ni inscription.</p>
+  </div>
+</dialog>
+{% endif %}
+<script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

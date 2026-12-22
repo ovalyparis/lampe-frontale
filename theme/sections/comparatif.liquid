@@ -1,0 +1,77 @@
+<section><h2>{{ section.settings.titre }}</h2><p class="centre">{{ section.settings.texte }}</p>
+<table class="comparatif"><thead><tr><td></td><th scope="col">Notre lampe</th><th scope="col">Classique</th></tr></thead><tbody>
+{% for b in section.blocks %}{% if b.type == 'ligne' %}<tr {{ b.shopify_attributes }}><th scope="row">{{ b.settings.critere }}</th><td>{% if b.settings.nous %}<span class="oui" role="img" aria-label="oui">✔</span>{% else %}<span class="non" role="img" aria-label="non">✘</span>{% endif %}</td><td>{% if b.settings.eux %}<span class="oui" role="img" aria-label="oui">✔</span>{% else %}<span class="non" role="img" aria-label="non">✘</span>{% endif %}</td></tr>{% endif %}{% endfor %}
+</tbody></table></section>
+<section><h2>La fiche en chiffres</h2><ul class="chiffres">
+{% for b in section.blocks %}{% if b.type == 'chiffre' %}<li {{ b.shopify_attributes }}><b {% if b.settings.nombre != blank %}data-monte="{{ b.settings.nombre }}" data-unite="{{ b.settings.unite }}"{% endif %}>{{ b.settings.nombre }}{{ b.settings.unite }}</b>{{ b.settings.texte }}</li>{% endif %}{% endfor %}
+</ul></section>
+{% schema %}
+{
+ "name": "Comparatif et chiffres",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Pourquoi celle-ci ?"
+  },
+  {
+   "type": "text",
+   "id": "texte",
+   "label": "Texte",
+   "default": "Face à une frontale classique, à bouton et à piles."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "ligne",
+   "name": "Ligne du tableau",
+   "settings": [
+    {
+     "type": "text",
+     "id": "critere",
+     "label": "Critère"
+    },
+    {
+     "type": "checkbox",
+     "id": "nous",
+     "label": "Notre lampe",
+     "default": true
+    },
+    {
+     "type": "checkbox",
+     "id": "eux",
+     "label": "Classique",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "chiffre",
+   "name": "Chiffre",
+   "settings": [
+    {
+     "type": "text",
+     "id": "nombre",
+     "label": "Nombre"
+    },
+    {
+     "type": "text",
+     "id": "unite",
+     "label": "Unité"
+    },
+    {
+     "type": "text",
+     "id": "texte",
+     "label": "Légende"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Comparatif et chiffres"
+  }
+ ]
+}
+{% endschema %}

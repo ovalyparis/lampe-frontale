@@ -1,0 +1,6 @@
+Handle,Title,Body (HTML),Vendor,Type,Published,Option1 Name,Option1 Value,Variant SKU,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
+lampe-frontale-capteur,"Lampe frontale LED rechargeable à capteur de geste, faisceau large 230°","<p>Elle s'allume d'un mouvement de main. Faisceau large à 230°, rechargeable en USB-C.</p><ul><li>Jusqu'à 350 lumens</li><li>Autonomie de 2,5 à 8 heures selon le mode</li><li>Indice IPX4</li><li>Dans la boîte : la lampe et son câble USB-C</li></ul>",Lumigeste,Lampe frontale,FALSE,Lot,1 lampe,LAMPE-1,deny,manual,24.99,,TRUE,TRUE,draft
+lampe-frontale-capteur,,,,,,,2 lampes,LAMPE-2,deny,manual,34.99,49.98,TRUE,TRUE,
+lampe-frontale-capteur,,,,,,,4 lampes,LAMPE-4,deny,manual,49.99,99.96,TRUE,TRUE,
+lampe-frontale-capteur,,,,,,,6 lampes,LAMPE-6,deny,manual,69.99,149.94,TRUE,TRUE,
+lampe-frontale-capteur,,,,,,,10 lampes,LAMPE-10,deny,manual,99.99,249.90,TRUE,TRUE,

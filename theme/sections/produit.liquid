@@ -1,0 +1,133 @@
+{% liquid
+  if template.name == 'product'
+    assign p = product
+  else
+    assign p = section.settings.produit | default: collections.all.products.first
+  endif
+%}
+<div id="offres"></div>
+{% if p == blank or p.id == blank %}
+  <section><p class="centre">Choisissez le produit dans l'éditeur de thème (section « Produit et offres »).</p></section>
+{% else %}
+{% assign idx = section.settings.defaut | minus: 1 %}
+{% assign choisi = p.variants[idx] | default: p.variants.first %}
+<div class="fiche">
+  <div class="galerie">
+    <div class="slides" tabindex="0" aria-label="Photos du produit">
+      {% for m in p.media %}{% if m.media_type == 'image' %}{{ m | image_url: width: 1200 | image_tag: class: 'photo', widths: '400,800,1200' }}{% else %}{{ m | media_tag }}{% endif %}{% endfor %}
+    </div>
+    <div class="vignettes">{% for m in p.media %}<button type="button" data-vue="{{ forloop.index0 }}" aria-label="Photo {{ forloop.index }}">{{ m.preview_image | image_url: width: 160 | image_tag: class: 'photo carre' }}</button>{% endfor %}</div>
+  </div>
+  <div class="achat">
+    {% if template.name == 'product' %}<h1 class="titre-produit">{{ p.title }}</h1>{% else %}<h2 class="titre-produit">{{ p.title }}</h2>{% endif %}
+    <p class="prix" aria-live="polite"><b data-prix>{{ choisi.price | money }}</b> <s data-barre>{% if choisi.compare_at_price > choisi.price %}{{ choisi.compare_at_price | money }}{% endif %}</s> <small>TTC</small></p>
+    <ul class="coches">{% assign coches = section.settings.coches | newline_to_br | split: '<br />' %}{% for c in coches %}<li>✓ {{ c | strip }}</li>{% endfor %}</ul>
+    {% form 'product', p, data-ajout: '' %}
+      <fieldset class="offres"><legend>Offres par lot</legend>
+      {% for v in p.variants %}
+        {% assign detail = '' %}{% assign badge = '' %}
+        {% for b in section.blocks %}{% if b.type == 'offre' and b.settings.rang == forloop.parentloop.index %}{% assign detail = b.settings.detail %}{% assign badge = b.settings.badge %}{% endif %}{% endfor %}
+        <label class="offre">
+          <input type="radio" name="id" value="{{ v.id }}" data-prix="{{ v.price | money }}" data-barre="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money }}{% endif %}" {% if v.id == choisi.id %}checked{% endif %} {% unless v.available %}disabled{% endunless %}>
+          <span class="o-txt"><strong>{{ v.title }}</strong><small>{{ detail }}{% unless v.available %} · Épuisé{% endunless %}</small></span>
+          <span class="o-prix"><strong>{{ v.price | money }}</strong>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</span>
+          {% if badge != blank %}<em>{{ badge }}</em>{% endif %}
+        </label>
+      {% endfor %}
+      <p class="petit">{{ section.settings.note_prix }}</p>
+      </fieldset>
+      <button type="submit" class="btn large">Ajouter au panier</button>
+    {% endform %}
+    <p class="expedition"><i></i>{{ section.settings.expedition }}</p>
+    {% assign a_video = false %}{% for b in section.blocks %}{% if b.type == 'video' and b.settings.video %}{% assign a_video = true %}{% endif %}{% endfor %}
+    {% if a_video %}<h2 class="titre-videos">La lampe en action</h2><div class="videos">{% for b in section.blocks %}{% if b.type == 'video' and b.settings.video %}<figure {{ b.shopify_attributes }}>{{ b.settings.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false }}<figcaption>{{ b.settings.titre }}</figcaption></figure>{% endif %}{% endfor %}</div>{% endif %}
+  </div>
+</div>
+{% endif %}
+{% schema %}
+{
+ "name": "Produit et offres",
+ "settings": [
+  {
+   "type": "product",
+   "id": "produit",
+   "label": "Produit (page d'accueil)"
+  },
+  {
+   "type": "range",
+   "id": "defaut",
+   "label": "Offre présélectionnée (rang)",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "type": "textarea",
+   "id": "coches",
+   "label": "Points clés",
+   "default": "S'allume et s'éteint d'un mouvement de main\nFaisceau large à 230°\nLégère, rechargeable en USB-C\nAutonomie de 2,5 à 8 heures selon le mode"
+  },
+  {
+   "type": "text",
+   "id": "note_prix",
+   "label": "Note sous les offres",
+   "default": "Prix barré : le même nombre de lampes achetées à l'unité (24,99 €)."
+  },
+  {
+   "type": "text",
+   "id": "expedition",
+   "label": "Livraison",
+   "default": "Livraison gratuite, reçue en 5 à 7 jours avec suivi"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "offre",
+   "name": "Détail d'une offre",
+   "settings": [
+    {
+     "type": "range",
+     "id": "rang",
+     "label": "Rang de l'offre",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "default": 1
+    },
+    {
+     "type": "text",
+     "id": "detail",
+     "label": "Détail"
+    },
+    {
+     "type": "text",
+     "id": "badge",
+     "label": "Badge"
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "name": "Vidéo courte",
+   "settings": [
+    {
+     "type": "video",
+     "id": "video",
+     "label": "Vidéo (vos propres images)"
+    },
+    {
+     "type": "text",
+     "id": "titre",
+     "label": "Titre"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Produit et offres"
+  }
+ ]
+}
+{% endschema %}

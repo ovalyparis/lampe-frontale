@@ -1,0 +1,67 @@
+<section class="hero">
+  <div class="hero-txt">
+    <p class="sur">{{ section.settings.sur }}</p>
+    <h1>{{ section.settings.titre | newline_to_br }}</h1>
+    <p>{{ section.settings.texte }}</p>
+    <p><a class="btn" href="#offres">{{ section.settings.bouton }}</a></p>
+    <p class="hero-prix">{{ section.settings.sous_bouton }}</p>
+  </div>
+  {% if section.settings.image %}{{ section.settings.image | image_url: width: 2200 | image_tag: class: 'hero-img', loading: 'eager', widths: '600,1100,1600,2200' }}{% else %}<img class="hero-img" src="{{ 'hero.jpg' | asset_url }}" alt="Lampes allumées posées sur la mousse en forêt" width="2000" height="1125">{% endif %}
+</section>
+{% if section.settings.confiance != blank %}
+{% assign items = section.settings.confiance | newline_to_br | split: '<br />' %}
+<div class="confiance">{% for i in items %}<span><b>{{ i | strip }}</b></span>{% endfor %}</div>
+{% endif %}
+{% schema %}
+{
+ "name": "Héros",
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "image",
+   "label": "Image (vide : image de la forêt)"
+  },
+  {
+   "type": "text",
+   "id": "sur",
+   "label": "Surtitre",
+   "default": "Lampe frontale à capteur de geste"
+  },
+  {
+   "type": "textarea",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Un geste.\nEt vous voyez."
+  },
+  {
+   "type": "textarea",
+   "id": "texte",
+   "label": "Texte",
+   "default": "Mains pleines ou pleines de graisse : la lampe s'allume sans qu'on la touche."
+  },
+  {
+   "type": "text",
+   "id": "bouton",
+   "label": "Bouton",
+   "default": "Choisir mon lot"
+  },
+  {
+   "type": "text",
+   "id": "sous_bouton",
+   "label": "Sous le bouton",
+   "default": "Dès 24,99 € · Livraison offerte"
+  },
+  {
+   "type": "textarea",
+   "id": "confiance",
+   "label": "Bande blanche (un argument par ligne). N'indiquez un nombre de clients que s'il est réel.",
+   "default": "Garantie 45 jours\nLivraison offerte\n14 jours pour changer d'avis"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Héros"
+  }
+ ]
+}
+{% endschema %}

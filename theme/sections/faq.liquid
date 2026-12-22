@@ -1,0 +1,37 @@
+<section><h2>{{ section.settings.titre }}</h2><div class="faq">{% for b in section.blocks %}<details {{ b.shopify_attributes }}><summary>{{ b.settings.question }}</summary><div>{{ b.settings.reponse }}</div></details>{% endfor %}</div></section>
+{% schema %}
+{
+ "name": "Questions fréquentes",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Questions fréquentes"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "q",
+   "name": "Question",
+   "settings": [
+    {
+     "type": "text",
+     "id": "question",
+     "label": "Question"
+    },
+    {
+     "type": "richtext",
+     "id": "reponse",
+     "label": "Réponse"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Questions fréquentes"
+  }
+ ]
+}
+{% endschema %}

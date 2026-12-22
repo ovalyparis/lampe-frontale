@@ -1,0 +1,46 @@
+[
+ {
+  "name": "theme_info",
+  "theme_name": "Lampe frontale",
+  "theme_version": "1.0.0",
+  "theme_author": "Ilyes",
+  "theme_documentation_url": "https://help.shopify.com",
+  "theme_support_url": "https://help.shopify.com"
+ },
+ {
+  "name": "Jeu (pop-up)",
+  "settings": [
+   {
+    "type": "checkbox",
+    "id": "jeu_actif",
+    "label": "Activer le jeu",
+    "default": false
+   },
+   {
+    "type": "text",
+    "id": "jeu_code",
+    "label": "Code de réduction (à créer d'abord dans Shopify > Réductions)"
+   },
+   {
+    "type": "text",
+    "id": "jeu_gain",
+    "label": "Gain affiché (identique à la réduction créée)",
+    "default": "-10 % sur votre commande"
+   },
+   {
+    "type": "range",
+    "id": "jeu_delai",
+    "label": "Délai en secondes",
+    "min": 3,
+    "max": 20,
+    "step": 1,
+    "default": 7
+   },
+   {
+    "type": "image_picker",
+    "id": "jeu_image",
+    "label": "Image de la lampe au dos des cartes"
+   }
+  ]
+ }
+]

@@ -1,0 +1,41 @@
+<section class="bloc">
+  <figure class="demo">
+    {% if section.settings.video %}{{ section.settings.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false }}
+    {% elsif section.settings.image %}{{ section.settings.image | image_url: width: 900 | image_tag }}
+    {% elsif request.design_mode %}<p class="centre">Ajoutez ici votre vidéo ou votre photo.</p>{% endif %}
+  </figure>
+  <div><h2>{{ section.settings.titre }}</h2>{{ section.settings.texte }}</div>
+</section>
+{% schema %}
+{
+ "name": "Argument avec vidéo",
+ "settings": [
+  {
+   "type": "video",
+   "id": "video",
+   "label": "Vidéo"
+  },
+  {
+   "type": "image_picker",
+   "id": "image",
+   "label": "Photo (si pas de vidéo)"
+  },
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Titre"
+  },
+  {
+   "type": "richtext",
+   "id": "texte",
+   "label": "Texte"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Argument avec vidéo"
+  }
+ ]
+}
+{% endschema %}

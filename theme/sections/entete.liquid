@@ -1,0 +1,23 @@
+<header>
+  <details class="menu"><summary aria-label="Menu">☰</summary><nav>{% for l in linklists[section.settings.menu].links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</nav></details>
+  <a class="logo" href="{{ routes.root_url }}">{% if section.settings.logo %}{{ section.settings.logo | image_url: width: 300 | image_tag: alt: shop.name }}{% else %}{{ shop.name }}{% endif %}</a>
+  <a class="panier-btn" href="{{ routes.cart_url }}" data-ouvrir aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8zm3 0V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b data-compte hidden>0</b></a>
+</header>
+{% schema %}
+{
+ "name": "En-tête",
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "logo",
+   "label": "Logo"
+  },
+  {
+   "type": "link_list",
+   "id": "menu",
+   "label": "Menu",
+   "default": "main-menu"
+  }
+ ]
+}
+{% endschema %}

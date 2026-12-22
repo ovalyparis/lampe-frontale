@@ -1,0 +1,20 @@
+<div class="page-simple">
+{% case template.name %}
+  {% when 'page' %}<h1>{{ page.title }}</h1>{{ page.content }}
+    {% if template.suffix == 'contact' %}{% form 'contact' %}{% if form.posted_successfully? %}<p>Message envoyé, merci.</p>{% endif %}{{ form.errors | default_errors }}
+      <label>Votre nom<input name="contact[name]" autocomplete="name"></label><label>Votre e-mail<input type="email" name="contact[email]" autocomplete="email" required></label><label>Votre message<textarea name="contact[body]" rows="6" required></textarea></label><button class="btn" type="submit">Envoyer</button>{% endform %}{% endif %}
+  {% when 'cart' %}<h1>Votre panier</h1>{% if cart.item_count > 0 %}<form action="{{ routes.cart_url }}" method="post">{% for l in cart.items %}<div class="ligne"><div><strong>{{ l.product.title }}</strong><small>{{ l.variant.title }}</small><label>Quantité<input type="number" name="updates[]" value="{{ l.quantity }}" min="0"></label></div><b>{{ l.final_line_price | money }}</b></div>{% endfor %}<p class="total"><span>Sous-total TTC</span><b>{{ cart.total_price | money }}</b></p><button class="btn" type="submit" name="update">Mettre à jour</button> <button class="btn" type="submit" name="checkout">Passer au paiement</button></form>{% else %}<p>Votre panier est vide.</p>{% endif %}
+  {% when 'collection' %}<h1>{{ collection.title }}</h1><ul>{% for p in collection.products %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  {% when 'list-collections' %}<h1>Collections</h1><ul>{% for c in collections %}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{% endfor %}</ul>
+  {% when 'search' %}<h1>Recherche</h1><form action="{{ routes.search_url }}"><input type="search" name="q" value="{{ search.terms | escape }}" aria-label="Recherche"><button class="btn">Chercher</button></form><ul>{% for r in search.results %}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  {% when 'blog' %}<h1>{{ blog.title }}</h1><ul>{% for a in blog.articles %}<li><a href="{{ a.url }}">{{ a.title }}</a></li>{% endfor %}</ul>
+  {% when 'article' %}<h1>{{ article.title }}</h1>{{ article.content }}
+  {% when 'password' %}<h1>{{ shop.name }}</h1><p>Ouverture prochaine.</p>{% form 'storefront_password' %}<label>Mot de passe<input type="password" name="password"></label><button class="btn" type="submit">Entrer</button>{% endform %}
+  {% else %}<h1>Page introuvable</h1><p><a href="{{ routes.root_url }}">Retour à l'accueil</a></p>
+{% endcase %}
+</div>
+{% schema %}
+{
+ "name": "Page"
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{% if section.blocks.size > 0 %}
+{% assign somme = 0 %}{% for b in section.blocks %}{% assign somme = somme | plus: b.settings.note %}{% endfor %}
+<section class="avis"><h2>Avis clients</h2>
+  <p class="centre note"><b>{{ somme | times: 1.0 | divided_by: section.blocks.size | round: 1 | replace: '.', ',' }}</b>/5</p>
+  <p class="centre petit">{{ section.blocks.size }} avis</p>
+  <div class="defile-avis"><div>{% for k in (1..2) %}{% for b in section.blocks %}<article class="carte-avis" {% if k == 1 %}{{ b.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}><span class="etoiles" role="img" aria-label="{{ b.settings.note }} étoiles sur 5">{% for i in (1..5) %}{% if i <= b.settings.note %}★{% else %}<i>★</i>{% endif %}{% endfor %}</span><p>{{ b.settings.texte | escape }}</p><strong>{{ b.settings.nom | default: 'Avis anonyme' | escape }}</strong></article>{% endfor %}{% endfor %}</div></div>
+</section>
+{% elsif request.design_mode %}<section><p class="centre">Avis : la section reste cachée tant qu'il n'y a pas d'avis réels.</p></section>{% endif %}
+{% schema %}
+{
+ "name": "Avis clients",
+ "blocks": [
+  {
+   "type": "avis",
+   "name": "Avis réel",
+   "settings": [
+    {
+     "type": "text",
+     "id": "nom",
+     "label": "Prénom (vide : avis anonyme)"
+    },
+    {
+     "type": "textarea",
+     "id": "texte",
+     "label": "Avis d'un vrai client"
+    },
+    {
+     "type": "range",
+     "id": "note",
+     "label": "Étoiles",
+     "min": 1,
+     "max": 5,
+     "step": 1,
+     "default": 5
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Avis clients"
+  }
+ ]
+}
+{% endschema %}
